@@ -1,0 +1,27 @@
+[project]
+name = "hr-assistant"
+version = "0.1.0"
+description = "HR Assistant RAG con personalizzazioni grafiche Chainlit"
+authors = [
+    {name = "Samuele Roda Prosperi",email = "rodaprosperi01@gmail.com"}
+]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "chainlit (>=2.12.0,<3.0.0)",
+    "chromadb (>=1.5.9,<2.0.0)",
+    "ollama (>=0.6.5,<0.7.0)",
+    "openai (>=3.66.0,<4.0.0)",
+    "scikit-learn (>=1.9.1,<2.0.0)",
+    "markitdown[all] (>=0.1.10,<0.2.0)",
+    "pandas (==2.2.3)",
+    "opentelemetry-sdk (<1.39)",
+    "grpcio (==1.68.1)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{include = "hr_assistant"}]
