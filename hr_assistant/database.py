@@ -1,12 +1,13 @@
-import chromadb
+﻿import chromadb
 from chromadb.utils import embedding_functions
 from config import Config
 
 
 class Database:
     def __init__(self):
-        self.embedding_fn = embedding_functions.OllamaEmbeddingFunction(
-            model_name=Config.MODEL_NAME
+        self.embedding_fn = embedding_functions.OpenAIEmbeddingFunction(
+            api_key=Config.AI_API_KEY,
+            model_name=Config.MODEL_NAME,
         )
 
         self.client = chromadb.PersistentClient(path=Config.PERSISTENT_DIR)

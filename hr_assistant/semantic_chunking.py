@@ -1,6 +1,6 @@
-import re
+﻿import re
 import numpy as np
-import ollama
+from openai import OpenAI
 from sklearn.metrics.pairwise import cosine_similarity
 from config import Config
 
@@ -10,6 +10,7 @@ class SemanticChunking:
         self.model_name = Config.MODEL_NAME
         self.breakpoint_percentile = breakpoint_percentile
         self.buffer_size = buffer_size
+        self.client = OpenAI(base_url=Config.AI_API_URL, api_key=Config.AI_API_KEY)
 
     def _split_into_sentences(self, text):
         sentences = re.split(r"(?<=[.!?])\s+", text.strip())
@@ -50,12 +51,11 @@ class SemanticChunking:
         return sentences
 
     def _calculate_distances(self, sentences):
-        embeddings = [
-            ollama.embeddings(model=self.model_name, prompt=s["combined_sentence"])[
-                "embedding"
-            ]
-            for s in sentences
-        ]
+        response = self.client.embeddings.create(
+            model=self.model_name,
+            input=[s["combined_sentence"] for s in sentences],
+        )
+        embeddings = [item.embedding for item in response.data]
 
         distances = []
         for i in range(len(sentences) - 1):
